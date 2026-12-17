@@ -1,0 +1,20 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class volScalarField;
+    object k;
+}
+
+dimensions [0 2 -2 0 0 0 0];
+internalField uniform 0.167;
+boundaryField
+{
+    entrada { type fixedValue; value uniform 0.167; }
+    salida { type inletOutlet; inletValue uniform 0.167; value uniform 0.167; }
+    suelo { type kqRWallFunction; value uniform 0.167; }
+    techo { type slip; }
+    lados { type slip; }
+    tren { type kqRWallFunction; value uniform 0.167; }
+    ".*" { type calculated; value uniform 0; }
+}
