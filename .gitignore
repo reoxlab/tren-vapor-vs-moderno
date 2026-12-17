@@ -1,0 +1,10 @@
+casos/*/processor*/
+casos/*/postProcessing/
+casos/*/[1-9]*/
+casos/*/constant/polyMesh/
+casos/*/log.*
+casos/*/*.foam
+__pycache__/
+*.pyc
+graphify-out/
+resultados/*.mp4
