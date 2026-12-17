@@ -1,0 +1,43 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object controlDict;
+}
+
+application simpleFoam;
+startFrom startTime;
+startTime 0;
+stopAt endTime;
+endTime 900;
+deltaT 1;
+writeControl timeStep;
+writeInterval 900;
+purgeWrite 0;
+writeFormat ascii;
+writePrecision 8;
+writeCompression off;
+timeFormat general;
+timePrecision 6;
+runTimeModifiable true;
+functions
+{
+    coeficientes
+    {
+        type forceCoeffs;
+        libs ("libforces.so");
+        writeControl timeStep;
+        writeInterval 10;
+        patches (tren);
+        rho rhoInf;
+        rhoInf 1.225;
+        CofR (0 0 2);
+        liftDir (0 0 1);
+        dragDir (1 0 0);
+        pitchAxis (0 1 0);
+        magUInf 33.333333;
+        lRef 3.085450;
+        Aref 9.520000;
+    }
+}
