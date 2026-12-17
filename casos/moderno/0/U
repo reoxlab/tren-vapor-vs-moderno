@@ -1,0 +1,19 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class volVectorField;
+    object U;
+}
+
+dimensions [0 1 -1 0 0 0 0];
+internalField uniform (33.333333 0 0);
+boundaryField
+{
+    entrada { type fixedValue; value uniform (33.333333 0 0); }
+    salida { type inletOutlet; inletValue uniform (0 0 0); value uniform (33.333333 0 0); }
+    suelo { type fixedValue; value uniform (33.333333 0 0); }
+    techo { type slip; }
+    lados { type slip; }
+    tren { type noSlip; }
+}
